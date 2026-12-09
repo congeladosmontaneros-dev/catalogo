@@ -371,6 +371,117 @@ body.searching .cat .bh p{display:none}
 @media (min-width:1400px){.bn h3{font-size:33px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style id="papancho-css">
+/* ===== Papancho: ayudante montañero ===== */
+.pp-fab{position:fixed;right:14px;bottom:calc(86px + var(--sb));z-index:46;width:76px;height:76px;border-radius:50%;background:var(--yellow);box-shadow:0 10px 26px rgba(20,40,30,.35),inset 0 0 0 3px #fff;display:grid;place-items:end center;overflow:visible;padding:0}
+.pp-fab[hidden],.pp-ib[hidden]{display:none}
+.pp-fab img{width:84px;height:auto;margin-bottom:-2px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18));animation:pp-bob 3.2s ease-in-out infinite}
+.pp-fab .pp-dot{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff}
+@keyframes pp-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+.pp-tease{position:fixed;right:98px;bottom:calc(104px + var(--sb));z-index:46;max-width:min(260px,calc(100vw - 120px));background:#fff;color:var(--ink);border-radius:18px 18px 4px 18px;padding:11px 14px;font-size:14px;font-weight:600;line-height:1.3;box-shadow:0 10px 30px rgba(20,40,30,.22);opacity:0;transform:translateY(8px) scale(.96);transition:.3s;pointer-events:none}
+.pp-tease.on{opacity:1;transform:none;pointer-events:auto}
+.pp-tease button{position:absolute;top:-8px;left:-8px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.pp-tease button svg{width:12px;height:12px}
+@media (min-width:1024px){.pp-fab{bottom:24px;right:24px;width:84px;height:84px}.pp-fab[hidden],.pp-ib[hidden]{display:none}
+.pp-fab img{width:92px}.pp-tease{right:120px;bottom:44px}}
+
+/* sección en el inicio */
+.pp-home{margin:22px 14px 0;border-radius:22px;background:linear-gradient(135deg,var(--yellow-l) 0%,#FFE7B8 100%);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:14px 14px 14px 6px;overflow:hidden;position:relative}
+.pp-home img{width:118px;height:auto;grid-row:1/3;align-self:end;margin-bottom:-14px;animation:pp-bob 3.6s ease-in-out infinite}
+.pp-home h2{font-family:var(--disp);font-size:26px;line-height:.95;text-transform:uppercase;color:var(--green)}
+.pp-home p{font-size:13.5px;color:#5b4a2c;margin-top:4px;max-width:46ch}
+.pp-home .pp-q{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0 2px 8px}
+.pp-home .pp-q::-webkit-scrollbar{display:none}
+.pp-chip{flex:none;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid rgba(31,78,61,.18);color:var(--green);font-weight:800;font-size:13.5px;border-radius:99px;padding:9px 14px;white-space:nowrap}
+.pp-chip:hover{border-color:var(--green)}
+.pp-chip.main{background:var(--green);color:#fff;border-color:var(--green)}
+@media (min-width:700px){.pp-home{padding:18px 22px 18px 10px}.pp-home img{width:150px}.pp-home h2{font-size:32px}.pp-home .pp-q{flex-wrap:wrap;overflow:visible}}
+@media (min-width:1024px){.pp-home{margin:24px 14px 0}}
+
+/* panel de chat */
+.pp{position:fixed;z-index:72;background:#FFFCF4;display:flex;flex-direction:column;left:0;right:0;bottom:0;height:92vh;height:92dvh;border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:auto;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.pp.on{transform:none}
+@media (min-width:1024px){.pp{left:auto;right:16px;bottom:16px;top:calc(var(--hh) + 16px);height:auto;width:440px;border-radius:22px;transform:translateX(calc(100% + 30px))}.pp.on{transform:none}}
+.pp-h{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px;background:var(--green);color:#fff;border-radius:22px 22px 0 0}
+.pp-av{width:46px;height:46px;border-radius:50%;background:var(--yellow);display:grid;place-items:end center;overflow:hidden;flex:none;box-shadow:inset 0 0 0 2px #fff}
+.pp-av img{width:52px;margin-bottom:-6px}
+.pp.talk .pp-h .pp-av img{animation:pp-talk .28s ease-in-out infinite alternate}
+@keyframes pp-talk{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-2px) scaleY(1.04)}}
+.pp-h b{font-family:var(--disp);font-size:22px;letter-spacing:.3px;text-transform:uppercase;line-height:1;display:block}
+.pp-h small{font-size:12px;opacity:.85;display:flex;align-items:center;gap:5px}
+.pp-h small i{width:7px;height:7px;border-radius:50%;background:#7BE3A4}
+.pp-h .sp{flex:1}
+.pp-ib{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff}
+.pp-ib svg{width:18px;height:18px}
+.pp-ib[aria-pressed="false"]{opacity:.55}
+.pp-msgs{flex:1;overflow-y:auto;padding:16px 12px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;scroll-behavior:smooth}
+.pp-m{flex:none;display:flex;gap:8px;align-items:flex-end;max-width:92%;animation:pp-in .3s ease both}
+@keyframes pp-in{from{opacity:0;transform:translateY(8px)}}
+.pp-m .pp-mini{width:30px;height:30px;border-radius:50%;background:var(--yellow);display:grid;place-items:end center;overflow:hidden;flex:none}
+.pp-m .pp-mini img{width:36px;margin-bottom:-5px}
+.pp-b{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 13px;font-size:15px;line-height:1.4;color:var(--ink)}
+.pp-b strong{color:var(--green)}
+.pp-m.me{align-self:flex-end}
+.pp-m.me .pp-b{background:var(--green);color:#fff;border-color:var(--green);border-radius:18px 18px 4px 18px}
+.pp-m.tip .pp-b{background:var(--yellow-l);border-color:#F3DFA0;font-size:14px}
+.pp-dots{display:inline-flex;gap:4px;padding:4px 2px}
+.pp-dots i{width:7px;height:7px;border-radius:50%;background:#B9B3A3;animation:pp-d 1s infinite}
+.pp-dots i:nth-child(2){animation-delay:.15s}.pp-dots i:nth-child(3){animation-delay:.3s}
+@keyframes pp-d{40%{transform:translateY(-4px);background:var(--green)}}
+.pp-qr{display:flex;gap:7px;flex-wrap:wrap;padding:4px 12px 10px}
+.pp-qr .pp-chip{font-size:13px;padding:8px 13px;animation:pp-in .3s ease both}
+.pp-in{display:flex;gap:8px;padding:10px 12px calc(10px + var(--sb));border-top:1px solid var(--line);background:#fff}
+.pp-in input{flex:1;min-width:0;height:46px;border-radius:99px;border:1.5px solid var(--line);padding:0 16px;background:var(--bg);outline:none}
+.pp-in input:focus{border-color:var(--green)}
+.pp-in button{width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;flex:none}
+.pp-in button svg{width:20px;height:20px}
+@media (min-width:1024px){.pp-in{border-radius:0 0 22px 22px}}
+
+/* tarjeta del combo */
+.pp-card{flex:none;align-self:stretch;max-width:none;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);animation:pp-in .35s ease both}
+.pp-ct{padding:12px 14px 10px;background:linear-gradient(135deg,var(--green) 0%,var(--green2) 100%);color:#fff}
+.pp-ct small{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--yellow)}
+.pp-ct h4{font-family:var(--disp);font-size:24px;line-height:1;text-transform:uppercase;margin-top:2px}
+.pp-ct p{font-size:13px;opacity:.9;margin-top:3px}
+.pp-pics{display:flex;padding:10px 14px 0;gap:0}
+.pp-pics span{width:52px;height:52px;border-radius:50%;overflow:hidden;border:3px solid #fff;margin-left:-10px;background:var(--cream);box-shadow:0 2px 6px rgba(0,0,0,.12);display:grid;place-items:center;font-family:var(--disp);font-size:20px;color:#C9B786}
+.pp-pics span:first-child{margin-left:0}
+.pp-pics img{width:100%;height:100%;object-fit:cover}
+.pp-ls{padding:6px 14px 4px}
+.pp-l{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.pp-l .th{width:44px;height:44px;border-radius:12px;overflow:hidden;background:var(--cream);display:grid;place-items:center;font-family:var(--disp);font-size:20px;color:#C9B786}
+.pp-l .th img{width:100%;height:100%;object-fit:cover}
+.pp-l b{font-size:14px;font-weight:700;line-height:1.2;display:block}
+.pp-l small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.pp-l small em{font-style:normal;color:var(--green);font-weight:700}
+.pp-l .r{display:grid;justify-items:end;gap:4px}
+.pp-l .r span{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.pp-st{display:inline-flex;align-items:center;background:var(--bg);border-radius:99px;height:28px}
+.pp-st button{width:28px;height:28px;display:grid;place-items:center}
+.pp-st button svg{width:13px;height:13px}
+.pp-st b{min-width:16px;text-align:center;font-size:13px}
+.pp-op{padding:8px 14px 4px}
+.pp-op h5{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.pp-op .row2{display:flex;gap:7px;flex-wrap:wrap}
+.pp-o{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:99px;padding:4px 11px 4px 4px;font-size:12.5px;font-weight:700;background:#fff}
+.pp-o .t{width:26px;height:26px;border-radius:50%;overflow:hidden;background:var(--cream);display:grid;place-items:center;font-size:12px;color:#C9B786}
+.pp-o .t img{width:100%;height:100%;object-fit:cover}
+.pp-o em{font-style:normal;color:var(--muted);font-weight:600}
+.pp-o[aria-pressed="true"]{border-color:var(--green);background:var(--green-l)}
+.pp-o[aria-pressed="true"] em{color:var(--green)}
+.pp-f{padding:12px 14px 14px;display:grid;gap:10px}
+.pp-tot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.pp-tot small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.pp-tot b{font-family:var(--disp);font-size:32px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.pp-tot .pp-pp{text-align:right;font-size:13px;font-weight:800;color:var(--green)}
+.pp-bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pp-bt button{height:46px;border-radius:99px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pp-add{background:var(--green);color:#fff}
+.pp-wa{background:#25D366;color:#fff}
+.pp-bt svg{width:18px;height:18px}
+.pp-out{font-size:12.5px;color:var(--red);background:var(--red-l);border-radius:10px;padding:7px 10px}
+@media (prefers-reduced-motion:reduce){.pp-fab img,.pp-home img,.pp.talk .pp-av img,.pp-m,.pp-card,.pp-qr .pp-chip{animation:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -423,6 +534,20 @@ body.searching .cat .bh p{display:none}
       <div class="banners" id="banners"></div>
       <div class="dots" id="dots"></div>
       <div class="trust" id="trust"></div>
+
+      <section class="pp-home" id="s-papancho" aria-label="Papancho te arma el combo">
+        <img src="assets/papancho.webp" alt="Papancho, la papa montañera" width="275" height="264">
+        <div><h2>Papancho te arma el combo</h2><p>Dime pa' cuántos y pa' qué, y yo calculo cuánto llevar pa' que nadie se quede con hambre.</p></div>
+        <div class="pp-q">
+          <button class="pp-chip main press" type="button" data-pp="">Hablar con Papancho</button>
+          <button class="pp-chip press" type="button" data-pp="lonchera">Lonchera de los niños</button>
+          <button class="pp-chip press" type="button" data-pp="comida">No sé qué cocinar</button>
+          <button class="pp-chip press" type="button" data-pp="visita">Llegó visita</button>
+          <button class="pp-chip press" type="button" data-pp="parche">Parche con amigos</button>
+          <button class="pp-chip press" type="button" data-pp="desayuno">Desayuno</button>
+          <button class="pp-chip press" type="button" data-pp="asado">Asado o paseo</button>
+        </div>
+      </section>
 
       <section class="blk" id="s-top">
         <div class="bh"><div><h2>Lo más pedido</h2><p>Lo que más se llevan en Quimbaya</p></div><div class="arrows" data-for="r-top"><button data-dir="-1" aria-label="Anterior"><svg class="i"><use href="#i-l"/></svg></button><button data-dir="1" aria-label="Siguiente"><svg class="i"><use href="#i-r"/></svg></button></div></div>
@@ -480,6 +605,28 @@ body.searching .cat .bh p{display:none}
   <button class="go press" id="cbgo" type="button">Ver pedido</button>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7-7-1Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-voz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></g></symbol>
+</svg>
+<button class="pp-fab press" id="ppFab" type="button" aria-label="Hablar con Papancho, el ayudante montañero"><img src="assets/papancho.webp" alt="" width="275" height="264"><span class="pp-dot" aria-hidden="true"></span></button>
+<div class="pp-tease" id="ppTease" role="status"><button type="button" id="ppTeaseX" aria-label="Cerrar mensaje"><svg class="i"><use href="#i-x"/></svg></button><span id="ppTeaseT"></span></div>
+<section class="pp" id="pp" role="dialog" aria-modal="true" aria-label="Chat con Papancho">
+  <div class="pp-h">
+    <span class="pp-av"><img src="assets/papancho.webp" alt=""></span>
+    <div><b>Papancho</b><small><i></i>Tu parcero montañero</small></div>
+    <span class="sp"></span>
+    <button class="pp-ib" id="ppVoz" type="button" aria-pressed="true" aria-label="Voz de Papancho"><svg><use href="#i-voz"/></svg></button>
+    <button class="pp-ib" id="ppX" type="button" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="pp-msgs" id="ppMsgs" aria-live="polite"></div>
+  <div class="pp-qr" id="ppQr"></div>
+  <form class="pp-in" id="ppForm" autocomplete="off">
+    <label class="sr" for="ppIn">Escríbele a Papancho</label>
+    <input id="ppIn" placeholder="Ej: hoy es domingo y no sé qué hacer de almuerzo" enterkeyhint="send">
+    <button type="submit" aria-label="Enviar"><svg><use href="#i-send"/></svg></button>
+  </form>
+</section>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="psheet" role="dialog" aria-modal="true" aria-label="Producto">
   <div class="grab" aria-hidden="true"></div>
@@ -822,9 +969,476 @@ function spy(){
 
 /* ---------- arranque ---------- */
 const setH=()=>document.documentElement.style.setProperty('--hdrH',$('.hdr').offsetHeight+'px');addEventListener('resize',setH);
+/* ===================== PAPANCHO · ayudante montañero ===================== */
+const PP=(()=>{
+const ok=id=>!!UNITS[id]&&!AG.has(id);
+const V=gid=>G[gid]?G[gid].v.map(v=>v.id).filter(ok):[];
+const byL=(gid,re)=>G[gid]?G[gid].v.filter(v=>re.test(v.label)&&ok(v.id)).map(v=>v.id):[];
+const B=i=>{const id="b"+i;return ok(id)?id:null};           // productos de negocio: "b18_0"
+const NUMW={un:1,una:1,uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,treinta:30,cuarenta:40,cincuenta:50};
+
+/* ---------- tamaño de cada presentación ---------- */
+function sizeOf(label,kind){
+  const l=label.toLowerCase();
+  if(kind==="ml"){let m=l.match(/(\d+(?:,\d+)?)\s*l\b/);if(m)return Math.round(parseFloat(m[1].replace(",","."))*1000);m=l.match(/(\d+)\s*ml/);return m?+m[1]:0}
+  if(kind==="g"){let m=l.match(/(\d+(?:,\d+)?)\s*kg/);if(m)return Math.round(parseFloat(m[1].replace(",","."))*1000);m=l.match(/(\d+)\s*g\b/);return m?+m[1]:0}
+  const m=l.match(/x\s*(\d+)/);return m?+m[1]:1;
+}
+/* opciones agrupadas por tamaño: [{size,price,ids}] */
+function optsOf(list,kind,step=1){
+  const by={};
+  list.forEach(([id,fixed])=>{if(!ok(id))return;const u=UNITS[id];const s=fixed||sizeOf(u.label,kind);if(!s)return;const k=s+"|"+u.price;(by[k]=by[k]||{size:Math.max(1,Math.round(s/step)),price:u.price,ids:[]}).ids.push(id)});
+  return Object.values(by);
+}
+const ids=(arr,fixed)=>arr.map(id=>[id,fixed]);
+/* la combinación más barata que cubre lo que se necesita */
+function cover(need,opts){
+  if(!opts.length||need<=0)return[];
+  const mx=Math.max(...opts.map(o=>o.size)),L=need+mx,INF=1e15;
+  const dp=new Array(L+1).fill(INF),pc=new Array(L+1).fill(0),from=new Array(L+1).fill(-1);dp[0]=0;
+  for(let c=1;c<=L;c++)opts.forEach((o,i)=>{const p=c-o.size;if(p<0||dp[p]>=INF)return;const v=dp[p]+o.price;if(v<dp[c]-.5||(Math.abs(v-dp[c])<.5&&pc[p]+1<pc[c])){dp[c]=v;pc[c]=pc[p]+1;from[c]=i}});
+  let best=-1;for(let c=need;c<=L;c++)if(dp[c]<INF&&(best<0||dp[c]<dp[best]-.5||(Math.abs(dp[c]-dp[best])<.5&&pc[c]<pc[best])))best=c;
+  if(best<0)return[];
+  const cnt={};let c=best;while(c>0){const i=from[c];cnt[i]=(cnt[i]||0)+1;c-=opts[i].size}
+  return Object.entries(cnt).map(([i,n])=>({o:opts[i],n}));
+}
+/* reparte la cantidad entre sabores pa' que haya variedad */
+function spread(idl,q,max=3){
+  const use=idl.slice(0,Math.max(1,Math.min(max,q)));const out=use.map(id=>({id,q:0}));
+  for(let i=0;i<q;i++)out[i%use.length].q++;
+  return out.filter(x=>x.q);
+}
+function take(need,opts,note,max){
+  const r=[];cover(need,opts).forEach(({o,n})=>spread(o.ids,n,max).forEach(x=>r.push({id:x.id,q:x.q,note})));
+  return r;
+}
+const sumSize=(lines,kind)=>lines.reduce((a,l)=>a+sizeOf(UNITS[l.id].label,kind)*l.q,0);
+const pref=(arr,words)=>arr.slice().sort((a,b)=>{const s=id=>{const l=UNITS[id].label.toLowerCase();const i=words.findIndex(w=>l.includes(w));return i<0?99:i};return s(a)-s(b)});
+
+/* ---------- catálogo que usa Papancho ---------- */
+const C={
+  empanadas:()=>optsOf([...ids(V("emp")),...ids(V("emp-u"),1)]),
+  panz:()=>optsOf([...ids(V("panz")),...ids(V("panz-u"),1)]),
+  arepas:()=>optsOf(ids(V("arepa"))),
+  chorizo:()=>optsOf(ids(V("chorizo"))),
+  ranchera:()=>optsOf(ids(V("ranchera"))),
+  salchichas:()=>{const o=optsOf(ids(V("mirancho")));return o.length?o:optsOf(ids(V("rica-mang")))},
+  perro:()=>{const o=optsOf(ids(V("manguera-ch")));return o.length?o:optsOf(ids(V("rica-mang")))},
+  hamb:()=>optsOf(ids(V("hamb-ch"))),
+  papa:()=>optsOf(ids(V("papa")),"g",500),
+  gaseosa:()=>optsOf(ids([...byL("postobon",/1,25|1,75|2,5/),...byL("pepsi",/2,5/),...byL("coca",/1,5|3 L/),...byL("quatro",/1,5/),...byL("sprite",/3/)]),"ml",250),
+  pulpa:()=>pref(V("pulpa"),["mora","mango","guan","maracu","fresa","rojos","piña","uva"]),
+};
+const S={tomate:B("0_2"),mostaza:B("1_2"),rosada:B("13_2"),aji:B("9_0"),bbq:B("6_2"),ripio:B("16_0"),panHamb:B("18_0"),panPerro:B("19_0")||B("20_0"),panTaj:B("17_0"),vasos:B("41_0"),serv:B("45_0"),platos:B("44_0")};
+const one=(gid,re)=>{const a=re?byL(gid,re):V(gid);return a[0]||null};
+const D={
+  sachetR:one("sachets",/rosada/i),sachetB:one("sachets",/bbq/i),queso:one("queso-molido"),
+  agua:one("brisa",/natural/i),soda:one("soda"),hitM:one("hit",/mango cajita/i),hitMo:one("hit",/mora cajita/i),
+  pos400:one("postobon",/manzana 400/i)||one("postobon",/400/),coca3:one("coca",/3 L/),coca15:one("coca",/1,5/),
+  jet:one("jet"),gomitas:one("gomitas"),fiesta:one("fiestamix"),chococono:one("helados",/mini/i)||one("helados",/chococono/i),
+  helado:one("helados",/mora/i),saltin:one("saltin"),tikys:one("tikys"),especial:one("especial"),bonbon:one("bonbon",/surtido/i),
+  torta:one("torta",/chocolate/i)||one("torta"),chantilly:one("chantilly"),takis:one("takis"),jumbo:one("jumbo"),tocineta:one("rica-toc"),
+  merm:one("merm",/mora/i),pancakes:one("pancakes"),miel:one("pasabocas",/tocinetas/i),
+};
+
+/* ---------- utilidades de texto ---------- */
+const nm=id=>{const u=UNITS[id];return(u.single||/^(paquete|unidad)$/i.test(u.label))?u.name:u.name+" · "+u.label};
+const short=id=>{const u=UNITS[id];if(/^b\d/.test(id))return/^(paquete|unidad)$/i.test(u.label)?u.name:u.name+" "+u.label;return(u.single||/^(paquete|unidad)$/i.test(u.label))?u.name:u.label+" ("+u.name.replace(/ x \d+$/,"").split(" ").slice(0,3).join(" ")+")"};
+const pl=(n,a,b)=>n===1?a:b;
+const ppl=n=>n+" "+pl(n,"persona","personas");
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+/* salsas según el tamaño del grupo */
+function salsas(n,list=["tomate","rosada"]){
+  if(n<=4&&D.sachetR)return[{id:D.sachetR,q:Math.max(1,Math.ceil(n/4)),note:"la rosadita de siempre"}];
+  return list.map(k=>S[k]).filter(Boolean).map(id=>({id,q:Math.max(1,Math.ceil(n/12)),note:"frasco de 500 g"}));
+}
+function drink(n,kind,mlPer){
+  if(kind==="jugo"){const p=C.pulpa();if(!p.length)return[];const q=Math.max(1,Math.ceil(n/6));return spread(p,q,3).map(x=>({id:x.id,q:x.q,note:"cada pulpa da ~2 litros de jugo"}))}
+  const need=Math.ceil(n*(mlPer||400)/250);
+  const r=take(need,C.gaseosa(),"",2);const L=sumSize(r,"ml")/1000;
+  r.forEach(l=>l.note=`${L.toString().replace(".",",")} L en total · ~${Math.round(L*1000/n/10)*10} ml por persona`);
+  return r;
+}
+
+/* ---------- los combos ---------- */
+const IDEAS={
+  hamburguesa:s=>{const n=s.eff;const L=[];
+    L.push(...take(n,C.hamb(),`1 por persona`));
+    if(S.panHamb)L.push({id:S.panHamb,q:Math.ceil(n/10),note:"10 panes por paquete"});
+    L.push(...take(Math.ceil(n*150/500),C.papa(),`~150 g de papa por persona`));
+    L.push(...salsas(n),...drink(n,dk(s)));
+    return{lines:L,title:"Hamburguesas caseras",emo:"🍔",sub:"Las armas tú en casa y quedas como un rey",
+      tip:"Asas la carne a fuego medio 4 minuticos por lado, calientas el pan en el mismo sartén y las papas al horno o en la freidora de aire. ¡Queda de restaurante!",
+      opts:[D.tocineta,D.queso,S.mostaza,D.coca3||D.coca15,D.chococono]};
+  },
+  salchipapa:s=>{const n=s.eff;const L=[];
+    L.push(...take(Math.ceil(n*200/500),C.papa(),`~200 g de papa por persona`));
+    L.push(...take(n*2,C.salchichas(),`2 salchichas por persona`));
+    if(D.queso)L.push({id:D.queso,q:Math.max(1,Math.ceil(n/8)),note:"pa' gratinar por encima"});
+    L.push(...salsas(n),...drink(n,dk(s)));
+    return{lines:L,title:"Salchipapa familiar",emo:"🍟",sub:"La que pone a todo el mundo contento",
+      tip:"Papas doraditas, salchicha en rodajas, queso por encima y salsitas al gusto. En 20 minutos está la mesa servida.",
+      opts:[S.ripio,one("chorizo",/x\s*5/),D.coca3||D.coca15,S.bbq]};
+  },
+  perros:s=>{const n=s.eff;const L=[];
+    if(S.panPerro)L.push({id:S.panPerro,q:Math.ceil(n/12),note:"12 panes por paquete"});
+    L.push(...take(n,C.perro(),`1 salchicha por perro`));
+    if(S.ripio)L.push({id:S.ripio,q:Math.max(1,Math.ceil(n/15)),note:"la papita ripio pa' encima"});
+    if(D.queso)L.push({id:D.queso,q:Math.max(1,Math.ceil(n/10)),note:"queso pa' gratinar"});
+    L.push(...salsas(n,["tomate","rosada","mostaza"]),...drink(n,dk(s)));
+    return{lines:L,title:"Noche de perros calientes",emo:"🌭",sub:"Rápido, fácil y nadie se queja",
+      tip:"Calientas las salchichas en agua o a la plancha, el pan 1 minutico en el sartén, y cada quien le pone lo que quiera. ¡Bacano pa' que los niños ayuden!",
+      opts:[S.bbq,D.coca3||D.coca15,D.chococono]};
+  },
+  arepachorizo:s=>{const n=s.eff;const L=[];
+    L.push(...take(n,C.arepas(),`1 arepa por persona`));
+    L.push(...take(n,C.chorizo(),`1 chorizo por persona`));
+    L.push(...drink(n,dk(s)));
+    if(S.aji)L.push({id:S.aji,q:1,note:"un toquecito picante"});
+    return{lines:L,title:"Arepa con chorizo",emo:"🫓",sub:"Lo más paisa que hay, sin complicarse",
+      tip:"Chorizo a la parrilla o al sartén, la arepa con queso doradita por ambos lados… y un juguito natural. ¡Eso es comer bien, pues!",
+      opts:[D.queso,one("ranchera"),D.coca3||D.coca15]};
+  },
+  empanadas:s=>{const n=s.eff;const L=[];
+    L.push(...take(n*3,C.empanadas(),`3 empanadas por persona`));
+    if(S.aji)L.push({id:S.aji,q:Math.max(1,Math.ceil(n/10)),note:"el ají no puede faltar"});
+    L.push(...drink(n,dk(s)));
+    return{lines:L,title:"Empanadas con ají",emo:"🥟",sub:"La salvada más rica y más económica",
+      tip:"Fritas o en freidora de aire quedan crocanticas. Con limón y ají… ¡no hay quien se resista!",
+      opts:[D.coca3||D.coca15,D.sachetR]};
+  },
+};
+const dk=s=>s.taste==="dulce"?"gaseosa":"jugo";
+const COMIDA=["hamburguesa","salchipapa","arepachorizo","perros","empanadas"];
+
+const B_={
+  comida:s=>{const k=s.idea||COMIDA[(s.ix||0)%COMIDA.length];return IDEAS[k](s)},
+  lonchera:s=>{
+    const k=s.kids||1,week=s.mode!=="hoy",L=[];const pul=C.pulpa();let menu,title,sub;
+    if(week&&!s.cheap){
+      L.push(...take(4*k,C.empanadas(),`4 por niño en la semana`));
+      const ar=take(2*k,C.arepas(),`2 por niño en la semana`);L.push(...ar);
+      L.push(...take(k,C.ranchera(),`1 por niño`));
+      L.push(...take(k,C.panz(),`1 por niño, pa'l miércoles`,k));
+      if(pul.length)L.push(...spread(pul,k,3).map(x=>({id:x.id,q:x.q,note:"1 por niño: ~400 ml de jugo al día"})));
+      const sobran=ar.reduce((a,l)=>a+sizeOf(UNITS[l.id].label)*l.q,0)-2*k;
+      menu=["<b>Lunes:</b> 2 empanadas + juguito","<b>Martes:</b> arepa con queso + salchicha ranchera","<b>Miércoles:</b> 1 panzerotti + juguito","<b>Jueves:</b> 2 empanadas + juguito","<b>Viernes:</b> arepa con queso + juguito"];
+      if(sobran>0)menu.push(`Y te ${pl(sobran,"sobra","sobran")} ${sobran} ${pl(sobran,"arepa","arepas")} pa'l desayuno de la casa 😉`);
+      title="Lonchera de la semana";sub=`De lunes a viernes pa' ${k} ${pl(k,"niño","niños")}, variadita y sin gaseosa`;
+    }else if(week){
+      L.push(...take(10*k,C.empanadas(),`2 diarias por niño`));
+      if(pul.length)L.push(...spread(pul,k,3).map(x=>({id:x.id,q:x.q,note:"1 por niño: ~400 ml de jugo al día"})));
+      menu=["<b>Lunes a viernes:</b> 2 empanadas + juguito natural","Cambia el sabor cada día (carne, pollo, queso) y no se aburren"];
+      title="Lonchera económica de la semana";sub=`Pa' ${k} ${pl(k,"niño","niños")}, rendidora y sana`;
+    }else{
+      if((s.ix||0)%2)L.push(...take(k,C.panz(),`1 por niño`,k));else L.push(...take(2*k,C.empanadas(),`2 por niño`));
+      if(pul.length)L.push({id:pul[0],q:Math.max(1,Math.ceil(k/5)),note:"rinde 2 litros: lonchera y almuerzo"});
+      title="Lonchera de hoy";sub=`Pa' ${k} ${pl(k,"niño","niños")}, sin gastar de más`;
+    }
+    return{lines:L,title,emo:"🎒",sub,menu,tip:"Las pulpas son 100% fruta: licúas con agua y azúcar al gusto, y te dan unos 2 litros de jugo.",
+      opts:[D.agua,D.saltin,D.hitM||D.hitMo,D.jet,D.pos400],optNotes:{[D.jet]:"premio del viernes",[D.pos400]:"solo si es premio",[D.agua]:"pa' la hidratación",[D.hitM||D.hitMo]:"cajita 200 ml"}};
+  },
+  visita:s=>{const n=s.eff;const L=[];let title,sub;
+    if(s.cheap){L.push(...take(n*3,C.empanadas(),`3 por persona`));title="Visita rendidora";sub="Empanadas pa' todos, sin quedar mal"}
+    else{L.push(...take(n*2,C.panz(),`2 por persona`,3));title="Atender la visita";sub="Panzerottis surtidos, que siempre caen bien"}
+    L.push(...drink(n,s.taste==="dulce"?"gaseosa":"jugo",350));
+    if(D.sachetR&&n<=6)L.push({id:D.sachetR,q:1,note:"pa' untar"});
+    return{lines:L,title,emo:"🏡",sub,tip:"Los panzerottis van al horno 15–20 minutos o en freidora de aire. Llegan calienticos a la mesa y uno queda como un rey.",
+      opts:[S.aji,D.sachetB,S.vasos,S.serv,D.chococono,D.jet]};
+  },
+  parche:s=>{const n=s.eff;const L=[];
+    L.push(...take(Math.ceil(n*200/500),C.papa(),`~200 g de papa por persona`));
+    L.push(...take(n,C.chorizo(),`1 chorizo por persona`));
+    L.push(...take(n,C.salchichas(),`1 salchicha por persona`));
+    L.push(...salsas(n,["tomate","rosada"]));
+    let opts;
+    if(s.taste==="dulce"){L.push(...drink(n,"gaseosa",500));opts=[D.fiesta,D.gomitas,D.chococono,D.jet,D.coca3]}
+    else opts=[D.agua,D.soda,D.takis,D.jumbo,D.miel,S.aji];
+    return{lines:L,title:s.taste==="dulce"?"Parche con gaseosita":"Parche saladito",emo:"🎉",sub:"Picada pa' compartir mientras echan cuento",
+      tip:"Todo picadito en una bandeja grande al centro, palillos y salsitas alrededor… ¡eso es un parche bien montado!",opts};
+  },
+  desayuno:s=>{const n=s.eff;const L=[];
+    L.push(...take(n,C.arepas(),`1 arepa con queso por persona`));
+    L.push(...take(n,C.ranchera(),`1 salchicha por persona`));
+    L.push(...drink(n,"jugo"));
+    return{lines:L,title:"Desayuno montañero",emo:"☀️",sub:"Arepita, salchicha y juguito natural",
+      tip:"Arepa al sartén con un poquito de mantequilla hasta que el queso se derrita. Con huevito y chocolate queda completo.",
+      opts:[one("chorizo",/x\s*5/),D.queso,D.merm,S.panTaj,D.pancakes]};
+  },
+  asado:s=>{const n=s.eff;const L=[];
+    L.push(...take(Math.ceil(n*1.5),C.chorizo(),`1 y medio por persona`));
+    L.push(...take(n,C.arepas(),`1 arepa por persona`));
+    L.push(...take(Math.ceil(n*150/500),C.papa(),`~150 g por persona`));
+    L.push(...drink(n,s.taste==="jugo"?"jugo":"gaseosa",500));
+    if(S.aji)L.push({id:S.aji,q:Math.max(1,Math.ceil(n/10)),note:"pa'l chorizo"});
+    return{lines:L,title:"Asado o paseo",emo:"🔥",sub:"Lo que no puede faltar en la parrilla",
+      tip:"El chorizo a fuego medio, volteándolo seguido, unos 15–20 minutos. Las arepas al final pa' que lleguen calienticas.",
+      opts:[D.tocineta,one("ranchera"),S.vasos,S.platos,S.serv,D.agua]};
+  },
+  cumple:s=>{const n=s.eff;const L=[];
+    if(s.cheap)L.push(...take(n*3,C.empanadas(),`3 por persona`));else L.push(...take(n*2,C.panz(),`2 por persona`,3));
+    if(D.torta){const t=Math.max(1,Math.ceil(n/12));L.push({id:D.torta,q:t,note:"cada mezcla da ~12 porciones"});if(D.chantilly)L.push({id:D.chantilly,q:t,note:"pa' decorar la torta"})}
+    L.push(...drink(n,"gaseosa",350));
+    return{lines:L,title:"Cumpleaños",emo:"🎂",sub:"Pasabocas, torta y gaseosa pa' todos",
+      tip:"La torta la preparas el día anterior y la decoras con chantilly en la mañana. Así el día de la fiesta solo te preocupas por disfrutar.",
+      opts:[D.fiesta,D.chococono,D.bonbon,S.vasos,S.platos,S.serv]};
+  },
+};
+
+/* ---------- entender lo que escribe la gente ---------- */
+const nrm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function parse(raw){
+  const t=" "+nrm(raw).replace(/[¿?¡!.,;]/g," ")+" ";const r={};
+  const has=re=>re.test(t);
+  if(has(/loncher|colegio|escuela|recreo|onces del nino|merienda/))r.ctx="lonchera";
+  else if(has(/cumple|fiesta|pinata|torta/))r.ctx="cumple";
+  else if(has(/asado|paseo|piscina|finca|rio |parrilla|camping|charco/))r.ctx="asado";
+  else if(has(/parche|amigos|partido|futbol|pola|rumba|parchar|vacile|novela|serie|pelicula/))r.ctx="parche";
+  else if(has(/visita|llego|llegaron|vienen|van a venir|suegr|invitad|compadre|comadre/))r.ctx="visita";
+  else if(has(/desayun/))r.ctx="desayuno";
+  else if(has(/hamburgues/)){r.ctx="comida";r.idea="hamburguesa"}
+  else if(has(/salchipapa/)){r.ctx="comida";r.idea="salchipapa"}
+  else if(has(/perro|hot ?dog/)){r.ctx="comida";r.idea="perros"}
+  else if(has(/empanad/)&&!has(/loncher/)){r.ctx="comida";r.idea="empanadas"}
+  else if(has(/cocin|almuerz|almorz|comida|comer|cena|cenar|domingo|sabado|festivo|no se que (dar|hacer|hago|preparar)|que hago|que preparo|hambre|antojo/))r.ctx="comida";
+  if(has(/semana|lunes a viernes|todos los dias|5 dias|cinco dias/))r.mode="semana";
+  else if(has(/ hoy |manana|un dia|solo un|el dia/)&&(r.ctx==="lonchera"||!r.ctx))r.mode="hoy";
+  if(has(/azucar|dulce|gaseos|coca|postobon|refresco|mecato dulce/))r.taste="dulce";
+  else if(has(/salad|salado|pasabocas|sin azucar/))r.taste="salado";
+  if(has(/jugo|natural|pulpa/))r.taste=r.taste||"jugo";
+  if(has(/barat|economic|plata|poquito|apretad|no me alcanza|ahorr|menos/))r.cheap=true;
+  if(has(/domingo/))r.day="domingo";
+  // presupuesto
+  let m=t.match(/(\d{1,3})\s*mil/)||t.match(/\$\s*(\d{1,3})[.\s]?000/);if(m)r.budget=+m[1]*1000;
+  // cantidades
+  const tok=t.replace(/\$\s*\d[\d.]*|\d+\s*mil/g," ");
+  const num=w=>/^\d+$/.test(w)?+w:NUMW[w];
+  const re=/(\d+|un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciseis|diecisiete|dieciocho|diecinueve|veinte|treinta|cuarenta|cincuenta)\s+(?:de\s+)?(\w+)/g;
+  let a=0,k=0,plain=0,x;
+  while((x=re.exec(tok))){const n=num(x[1]);if(!n||n>300)continue;const w=x[2];
+    if(/^(nin|hij|pelad|chiquit|bebe|muchach|chin|estudiant)/.test(w))k+=n;
+    else if(/^(adult|grande|persona|amig|invitad|gente|parcer|compa|vecin|mayor|somos|comensal|familiar)/.test(w))a+=n;
+    else if(/^(litro|mil|pesos|dia|hora|kilo|libra|gramo|paquete|semana|pm|am)/.test(w))continue;
+    else if(!plain&&w.length>1&&!/^(un|una|uno)$/.test(x[1]))plain=n}
+  m=t.match(/(?:somos|para|pa|seremos)\s+(\d+|[a-z]+)\b/);if(m&&num(m[1])&&!a&&!k)plain=num(m[1]);
+  if(!k&&has(/mi (hijo|hija|nino|nina|pelado|pelada|chiquit|bebe)\b/))k=1;
+  if(!a&&!k&&!plain){m=t.match(/(?:^|\s)(\d{1,3})(?:\s|$)/);if(m)plain=+m[1]}
+  if(has(/solo yo|yo solo|yo sola|para mi solo|para mi sola/))plain=1;
+  if(has(/pareja|mi novi|mi espos|los dos|las dos/)&&!plain&&!a)plain=2;
+  if(has(/media docena/))plain=6;else if(has(/docena/))plain=12;
+  if(k)r.kids=k;if(a)r.adults=a;
+  if(a||k)r.n=a+k;else if(plain)r.n=plain;
+  if(has(/^\s*(hola|buenas|quiubo|ola|hey|buen dia|buenos dias|buenas tardes|buenas noches)\b/))r.hello=true;
+  if(has(/gracias|bacano|chevere|listo|perfecto|me gusta|de una/))r.thanks=true;
+  if(has(/otra idea|otra cosa|otra opcion|diferente|no me gusta|cambia|algo mas|que mas/))r.other=true;
+  if(has(/empez|reinici|de nuevo|borra/))r.reset=true;
+  return r;
+}
+
+/* ---------- estado y conversación ---------- */
+let st={},cards=[],busy=Promise.resolve(),voz=true,vozObj=null,started=false;
+try{voz=localStorage.getItem("pp-voz")!=="0"}catch(e){}
+const $m=()=>$("#ppMsgs");
+const LABEL={lonchera:s=>s.mode==="hoy"?"la lonchera de hoy":"la lonchera de toda la semana",comida:s=>s.day==="domingo"?"el almuerzo del domingo":"la comida de hoy (no sabía qué cocinar)",visita:()=>"atender una visita",parche:s=>"un parche con amigos"+(s.taste==="dulce"?" (con gaseosita)":" (saladito)"),desayuno:()=>"el desayuno",asado:()=>"un asado / paseo",cumple:()=>"un cumpleaños"};
+const ASK_CTX=[["lonchera","🎒 Lonchera"],["comida","🍲 No sé qué cocinar"],["visita","🏡 Llegó visita"],["parche","🎉 Parche con amigos"],["desayuno","☀️ Desayuno"],["asado","🔥 Asado o paseo"],["cumple","🎂 Cumpleaños"]];
+
+function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/&lt;b&gt;(.+?)&lt;\/b&gt;/g,"<strong>$1</strong>").replace(/\n/g,"<br>")}
+function scroll(){const m=$m();requestAnimationFrame(()=>m.scrollTop=m.scrollHeight)}
+function bubble(html,cls=""){const d=document.createElement("div");d.className="pp-m "+cls;d.innerHTML=(cls.includes("me")?"":`<span class="pp-mini"><img src="assets/papancho.webp" alt=""></span>`)+`<div class="pp-b">${html}</div>`;$m().appendChild(d);scroll();return d}
+function chips(list){const q=$("#ppQr");q.innerHTML=(list||[]).map(([v,l])=>`<button class="pp-chip press" type="button" data-ppq="${esc(v)}">${esc(l)}</button>`).join("")}
+function say(text,o={}){
+  busy=busy.then(()=>new Promise(res=>{
+    chips([]);const t=bubble('<span class="pp-dots"><i></i><i></i><i></i></span>',o.tip?"tip":"");
+    const wait=Math.min(1400,450+text.length*9);
+    setTimeout(()=>{t.querySelector(".pp-b").innerHTML=md(text);scroll();if(!o.tip)speak(text);if(o.chips)chips(o.chips);res()},wait);
+  }));
+  return busy;
+}
+function speak(text){
+  if(!voz||!("speechSynthesis" in window))return;
+  try{
+    const clean=text.replace(/<[^>]+>/g,"").replace(/\*\*/g,"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").replace(/pa'l/g,"pal").replace(/pa'/g,"pa").replace(/\$\s?([\d.]+)/g,(a,b)=>b.replace(/\./g,"")+" pesos").replace(/~/g,"unos ");
+    const u=new SpeechSynthesisUtterance(clean);
+    if(!vozObj){const vs=speechSynthesis.getVoices();vozObj=vs.find(v=>/es[-_]CO/i.test(v.lang))||vs.find(v=>/es[-_](419|MX|US)/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null}
+    if(vozObj)u.voice=vozObj;u.lang=vozObj?vozObj.lang:"es-CO";u.rate=1.04;u.pitch=1.15;
+    const p=$("#pp");u.onstart=()=>p.classList.add("talk");u.onend=u.onerror=()=>p.classList.remove("talk");
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function hush(){try{speechSynthesis.cancel()}catch(e){}$("#pp").classList.remove("talk")}
+
+function greet(){
+  const h=hourBog(),d=dayBog();
+  const hola=h<12?"¡Buenos días, pues!":h<19?"¡Quiubo, pues! ¿Cómo va esa tarde?":"¡Buenas noches, pues!";
+  return `${hola} Yo soy **Papancho**, la papa más querida de Quimbaya 🥔\nCuéntame pa' qué es la comidita y pa' cuántos, y yo te hago las cuentas pa' que no sobre ni falte. Me puedes escribir como le hablas a un amigo, por ejemplo: *"${d===0?"hoy es domingo y no sé qué hacer de almuerzo":"no sé qué echarle a mi hijo de lonchera toda la semana"}"*.`.replace(/\*"(.+?)"\*/,"“$1”");
+}
+function hourBog(){return+new Intl.DateTimeFormat("en-US",{timeZone:"America/Bogota",hour:"numeric",hour12:false}).format(new Date())%24}
+function dayBog(){return["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(new Intl.DateTimeFormat("en-US",{timeZone:"America/Bogota",weekday:"short"}).format(new Date()))}
+
+function next(){
+  const s=st;
+  if(!s.ctx)return say(rnd(["¿Y pa' qué plan es, pues? Escoge uno o cuéntame con tus palabras.","Cuéntame, ¿qué tienes en mente? Toca una opción o escríbeme."]),{chips:ASK_CTX});
+  if(s.ctx==="lonchera"){
+    if(!s.kids)return say("¡Ay, qué bonito! Lo más importante es que coman sano 💛 ¿Pa' cuántos peladitos es la lonchera?",{chips:[["1 niño","1 niño"],["2 niños","2 niños"],["3 niños","3 niños"],["4 niños","4 niños"]]});
+    if(!s.mode)return say("¿La armamos pa' **toda la semana** o solo pa' **hoy**? Pa' la semana sale más rendidora, pero si hoy la plata está apretada, también te tengo.",{chips:[["semana","Toda la semana"],["hoy","Solo pa' hoy"]]});
+  }else{
+    if(!s.n)return say(rnd(["¡Hágale pues! ¿Pa' cuántas personas cocino las cuentas?","¡Listo! ¿Cuántos van a comer? Cuenta niños y grandes."]),{chips:[["2 personas","2"],["4 personas","4"],["6 personas","6"],["8 personas","8"],["10 personas","10"],["15 personas","15"],["20 personas","20"]]});
+    if(s.ctx==="parche"&&!s.taste)return say(`¡Eh, ave María, ${s.n>8?"un parchesote":"qué parche tan bueno"}! Pregunta del millón: ¿la quieren **saladita** o con **un poquito de azúcar**?`,{chips:[["saladito","🧂 Saladito"],["dulce","🥤 Con un poquito de azúcar"]]});
+    if(s.ctx==="visita"&&!s.taste)return say("¡Qué bueno que llegó visita! ¿Les vas a dar **gaseosita** o un **juguito natural**?",{chips:[["gaseosa","🥤 Gaseosita"],["jugo","🍹 Juguito natural"]]});
+  }
+  if(s.n>80)return say(`¡Uy, pa' ${s.n} personas ya es evento grande! Te hago la cuenta, pero escríbenos por WhatsApp pa' confirmarte que alcance el inventario.`).then(build);
+  return build();
+}
+function intro(s){
+  const n=s.n;
+  if(s.ctx==="lonchera")return s.mode==="hoy"?"¡Listo, pa' hoy! Algo rico, sano y que no te desocupe el bolsillo:":"¡Hágale pues! Te armé la semana completica, todo sanito y **sin gaseosa** 💪 Mira:";
+  if(s.ctx==="comida")return s.day==="domingo"?`¡Domingo es pa' comer rico en familia! Pa' ${ppl(n)} yo haría esto:`:rnd([`Tranqui, que pa' eso estoy yo. Pa' ${ppl(n)} te propongo:`,`¡Ya sé qué vas a hacer! Pa' ${ppl(n)}:`]);
+  if(s.ctx==="parche")return s.taste==="dulce"?`¡Eso, con gaseosita! Pa' ${ppl(n)} te calculé esto:`:`¡Saladito, me gusta! Pa' ${ppl(n)}:`;
+  if(s.ctx==="visita")return`Pa' quedar como un rey con ${n} ${pl(n,"invitado","invitados")}:`;
+  return`Pa' ${ppl(n)} te calculé esto:`;
+}
+function build(){
+  const s=st;s.eff=(s.adults||s.kids)?Math.max(1,(s.adults||0)+Math.ceil((s.kids||0)*0.7)):(s.n||1);
+  let c=B_[s.ctx](s);
+  if(s.budget){const tot=c.lines.reduce((a,l)=>a+UNITS[l.id].price*l.q,0);if(tot>s.budget&&!s.cheap){s.cheap=true;const c2=B_[s.ctx](s);const t2=c2.lines.reduce((a,l)=>a+UNITS[l.id].price*l.q,0);if(t2<tot)c=c2;}}
+  c.lines=merge(c.lines.filter(l=>ok(l.id)));
+  if(!c.lines.length)return say("Ay, qué pena contigo, justo hoy no tengo lo necesario pa' ese plan 😔 Prueba con otra idea.",{chips:[["__other","Otra idea"],["__reset","Empezar de nuevo"]]});
+  c.opts=[...new Set((c.opts||[]).filter(id=>id&&ok(id)&&!c.lines.some(l=>l.id===id)))].slice(0,6);
+  c.on={};c.n=s.ctx==="lonchera"?(s.kids||1):s.n;c.ctx=s.ctx;c.label=LABEL[s.ctx](s);c.who=s.ctx==="lonchera"?`${c.n} ${pl(c.n,"niño","niños")}`:ppl(c.n);
+  cards.push(c);const i=cards.length-1;
+  return say(intro(s)).then(()=>{
+    busy=busy.then(()=>{const d=document.createElement("div");d.className="pp-card";d.dataset.ci=i;d.innerHTML=cardHTML(c);$m().appendChild(d);scroll()});
+    if(c.menu)busy=busy.then(()=>{bubble(c.menu.join("<br>"),"tip")});
+    const tot=total_(c),bud=s.budget;
+    let extra=c.tip;
+    if(bud)extra=tot<=bud?`Y con tus ${fmt(bud)} te alcanza: te sobran ${fmt(bud-tot)} 🙌`:`Quedó en ${fmt(tot)}, un poquito por encima de tus ${fmt(bud)}. Quítale algo con el botón de menos y yo te recalculo.`;
+    say(extra,{tip:!bud,chips:follow(s)});
+  });
+}
+function follow(s){
+  const f=[];
+  if(["comida","visita","parche","cumple"].includes(s.ctx)||(s.ctx==="lonchera"&&s.mode==="hoy"))f.push(["__other","🔄 Otra idea"]);
+  if(!s.cheap&&(["comida","visita","cumple"].includes(s.ctx)||(s.ctx==="lonchera"&&s.mode!=="hoy")))f.push(["__cheap","💸 Más económico"]);
+  f.push(["__n","👥 Cambiar personas"],["__reset","Empezar de nuevo"]);
+  return f;
+}
+function merge(lines){const m={};const o=[];lines.forEach(l=>{if(m[l.id]){m[l.id].q+=l.q}else{m[l.id]={...l};o.push(m[l.id])}});return o}
+const total_=c=>c.lines.reduce((a,l)=>a+UNITS[l.id].price*l.q,0)+Object.keys(c.on).reduce((a,id)=>a+UNITS[id].price*c.on[id],0);
+function th(id,cls){const u=UNITS[id];const k=u.img;return k&&IMGS[k]?imgTag(k,u.name):`<svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>`}
+function cardHTML(c){
+  const t=total_(c);const pics=c.lines.filter(l=>UNITS[l.id].img).slice(0,5);
+  return`<div class="pp-ct"><small>Papancho recomienda ${c.emo||""}</small><h4>${esc(c.title)}</h4><p>${esc(c.sub)} · ${esc(c.who)}</p></div>
+  ${pics.length?`<div class="pp-pics">${pics.map(l=>`<span>${th(l.id)}</span>`).join("")}</div>`:""}
+  <div class="pp-ls">${c.lines.map((l,j)=>`<div class="pp-l"><span class="th">${th(l.id)}</span><div><b>${esc(nm(l.id))}</b><small>${l.note?`<em>${esc(l.note)}</em>`:""}</small></div><div class="r"><span>${fmt(UNITS[l.id].price*l.q)}</span><span class="pp-st"><button type="button" data-pa="dec" data-li="${j}" aria-label="Quitar uno"><svg class="i"><use href="#i-minus"/></svg></button><b>${l.q}</b><button type="button" data-pa="inc" data-li="${j}" aria-label="Agregar uno"><svg class="i"><use href="#i-plus"/></svg></button></span></div></div>`).join("")}</div>
+  ${c.opts.length?`<div class="pp-op"><h5>Pa' acompañar (opcional)</h5><div class="row2">${c.opts.map(id=>`<button type="button" class="pp-o press" data-pa="opt" data-id="${id}" aria-pressed="${!!c.on[id]}"><span class="t">${th(id)}</span>${esc(short(id))} <em>${c.on[id]?"✓":"+"+fmt(UNITS[id].price)}</em></button>`).join("")}</div></div>`:""}
+  <div class="pp-f"><div class="pp-tot"><div><small>Total aproximado</small><b>${fmt(t)}</b></div>${c.n>1?`<div class="pp-pp">≈ ${fmt(Math.round(t/c.n/100)*100)}<br><small>por ${c.ctx==="lonchera"?"niño":"persona"}</small></div>`:""}</div>
+  <div class="pp-bt"><button class="pp-add press" type="button" data-pa="add"><svg class="i"><use href="#i-bag"/></svg>Al pedido</button><button class="pp-wa press" type="button" data-pa="wa"><svg class="i"><use href="#i-wa"/></svg>Pedir ya</button></div></div>`;
+}
+function rerender(i){const el=$m().querySelector(`.pp-card[data-ci="${i}"]`);if(el)el.innerHTML=cardHTML(cards[i])}
+function waText(c){
+  const L=[`Hola Congelados Montañeros 👋`,`Papancho me recomendó esto para ${c.label} (${c.who}):`,""];
+  c.lines.filter(l=>l.q>0).forEach(l=>L.push(`• ${l.q} x ${nm(l.id)} — ${fmt(UNITS[l.id].price*l.q)}`));
+  const op=Object.keys(c.on);if(op.length){L.push("","Opcionales:");op.forEach(id=>L.push(`• ${c.on[id]} x ${nm(id)} — ${fmt(UNITS[id].price*c.on[id])}`))}
+  L.push("",`Total aprox: ${fmt(total_(c))}`,"¿Me confirman disponibilidad y el domicilio, por favor?");
+  return L.join("\n");
+}
+function act(b){
+  const card=b.closest(".pp-card");if(!card)return;const i=+card.dataset.ci,c=cards[i],a=b.dataset.pa;
+  if(a==="inc"||a==="dec"){const l=c.lines[+b.dataset.li];l.q=Math.max(0,l.q+(a==="inc"?1:-1));rerender(i);return}
+  if(a==="opt"){const id=b.dataset.id;if(c.on[id])delete c.on[id];else c.on[id]=1;rerender(i);if(c.on[id]&&Math.random()<.5)toast(rnd(["¡Buena elección! 😋","Eso le queda de lujo","¡Uy, qué rico!"]));return}
+  if(a==="add"){
+    c.lines.forEach(l=>{if(l.q>0)add(l.id,l.q)});Object.keys(c.on).forEach(id=>add(id,c.on[id]));
+    toast("¡Listo! Quedó en tu pedido");
+    say(rnd(["¡Eso es! Ya te lo dejé en el pedido 🛒 Cuando quieras lo envías por WhatsApp.","¡Hágale! Ya quedó en tu pedido. Si quieres le agregas algo más del catálogo."]),{chips:[["__cart","🛒 Ver mi pedido"],["__wa"+i,"📲 Enviar por WhatsApp"],["__reset","Armar otro combo"]]});
+    return;
+  }
+  if(a==="wa")sendWA(i);
+}
+function sendWA(i){const c=cards[i];window.open("https://wa.me/"+TEL+"?text="+encodeURIComponent(waText(c)),"_blank");say("¡Ya te abrí el WhatsApp con todo listo! Solo dale enviar y nosotros te respondemos al toque 💚",{chips:[["__reset","Armar otro combo"]]})}
+
+function user(text){
+  if(!text.trim())return;
+  bubble(esc(text),"me");chips([]);hush();
+  const p=parse(text);
+  if(p.reset){st={};return say("¡Listo, empecemos de nuevo! ¿Pa' qué plan es?",{chips:ASK_CTX})}
+  if(p.other&&st.ctx&&!p.ctx)return other()
+  if(p.ctx&&p.ctx!==st.ctx){const keep=st.ctx?{}:{n:st.n};st={...keep,ix:0}}
+  Object.keys(p).forEach(k=>{if(p[k]!==undefined&&!["hello","thanks","other","reset"].includes(k))st[k]=p[k]});
+  if(p.taste==="salado")st.taste="salado";
+  if(st.ctx==="lonchera"&&p.n&&!p.kids&&!st.kids)st.kids=p.n;
+  if(p.thanks&&!p.ctx&&!p.n&&!p.mode&&!p.taste)return say(rnd(["¡Con mucho gusto, pues! Aquí estoy pa' lo que necesites 🥔","¡A la orden! Que les quede delicioso."]),{chips:[["__reset","Armar otro combo"]]});
+  if(p.hello&&!p.ctx&&!p.n)return say("¡Quiubo! Qué alegría saludarte 😄 ¿Qué vamos a preparar hoy?",{chips:ASK_CTX});
+  if(!p.ctx&&!st.ctx&&!p.n&&!p.mode&&!p.taste&&!p.kids){
+    const prod=findProd(text);
+    if(prod)return say(`¡Claro que sí! Tenemos **${prod.name}** desde ${fmt(Math.min(...prod.v.filter(v=>!AG.has(v.id)).map(v=>v.price)))}. ¿Pa' qué plan lo quieres? Así te digo cuánto llevar.`,{chips:ASK_CTX});
+    return say(rnd(["Ay, esa no me la sé 😅 pero cuéntame pa' qué plan es y pa' cuántos, que yo te armo algo bueno.","Uy, no te entendí bien, mija/mijo. ¿Me dices pa' qué es la comidita?"]),{chips:ASK_CTX});
+  }
+  next();
+}
+function findProd(text){const t=nrm(text);return DATA.groups.find(g=>{const w=nrm(g.name).split(/\s+/)[0];return w.length>3&&t.includes(w.replace(/s$/,""))&&g.v.some(v=>!AG.has(v.id))})}
+function chip(v){
+  if(v==="__reset"){st={};chips([]);return say("¡De una! ¿Pa' qué plan armamos ahora?",{chips:ASK_CTX})}
+  if(v==="__other"){bubble("Otra idea","me");return other()}
+  if(0){st.idea=null;if(st.ctx==="parche")st.taste=st.taste==="dulce"?"salado":"dulce";if(st.ctx==="visita"||st.ctx==="cumple")st.cheap=!st.cheap;else st.cheap=false;return say(rnd(["¡Claro! Mira esta otra:","Tengo otra que te va a gustar:"])).then(build)}
+  if(v==="__cheap"){bubble("Algo más económico","me");st.cheap=true;if(st.ctx==="comida"){st.idea=cheapestIdea()}return say("Tranqui, que la plata no se le puede ir a uno en un día. Mira esta, rinde igual:").then(build)}
+  if(v==="__n"){bubble("Cambiar personas","me");const ctx=st.ctx;if(ctx==="lonchera")st.kids=null;else st.n=null;st.adults=st.kids=null;st.ctx=ctx;return next()}
+  if(v==="__cart"){close();setTimeout(openCart,320);return}
+  if(v.startsWith("__wa")){sendWA(+v.slice(4));return}
+  const ctxv=ASK_CTX.find(x=>x[0]===v);
+  if(ctxv){bubble(esc(ctxv[1]),"me");st={ctx:v,n:st.n&&v!=="lonchera"?st.n:null,ix:0};return next()}
+  user(v);
+}
+function other(){st.ix=(st.ix||0)+1;st.idea=null;if(st.ctx==="parche")st.taste=st.taste==="dulce"?"salado":"dulce";if(st.ctx==="visita"||st.ctx==="cumple")st.cheap=!st.cheap;else st.cheap=false;return say(rnd(["¡Claro! Mira esta otra:","Tengo otra que te va a gustar:"])).then(build)}
+function cheapestIdea(){let best=null,bt=1e12;COMIDA.forEach(k=>{const c=IDEAS[k]({...st,eff:st.eff||st.n||1});const t=c.lines.filter(l=>ok(l.id)).reduce((a,l)=>a+UNITS[l.id].price*l.q,0);if(t<bt){bt=t;best=k}});return best}
+
+/* ---------- abrir / cerrar ---------- */
+function open(ctx){
+  hideTease();openLayer("#pp");$("#ppFab").hidden=true;
+  if(!started){started=true;say(greet(),{chips:ASK_CTX})}
+  if(ctx){const v=ASK_CTX.find(x=>x[0]===ctx);busy.then(()=>chip(ctx))}
+  if(!matchMedia("(pointer:coarse)").matches)setTimeout(()=>$("#ppIn").focus(),350);
+}
+function close(){hush();if(layer==="#pp")closeLayer();$("#ppFab").hidden=false}
+
+/* ---------- burbuja que invita ---------- */
+function tease(){
+  try{if(sessionStorage.getItem("pp-tease"))return}catch(e){}
+  const h=hourBog(),d=dayBog();let t,ctx="";
+  if(d===0&&h>=8&&h<15){t="¿Domingo y no sabes qué hacer de almuerzo? Yo te ayudo 🥔";ctx="comida"}
+  else if(h>=5&&h<10){t=d>=1&&d<=5?"¿Ya tienes lista la lonchera de los niños? Te la armo en un segundo 🎒":"¿Un desayunito montañero? Te hago las cuentas ☀️";ctx=d>=1&&d<=5?"lonchera":"desayuno"}
+  else if(h>=10&&h<15){t="¿No sabes qué cocinar hoy? Dime pa' cuántos y yo te propongo 🍲";ctx="comida"}
+  else if((d===5||d===6)&&h>=15){t="¿Parche este finde? Te calculo cuánto llevar pa' que alcance 🎉";ctx="parche"}
+  else if(d>=0&&d<=4&&h>=17){t="¿Ya pensaste en la lonchera de mañana? Yo te ayudo 🎒";ctx="lonchera"}
+  else{t="¡Quiubo! Soy Papancho. ¿Pa' cuántos vas a cocinar hoy? 🥔"}
+  $("#ppTeaseT").textContent=t;$("#ppTease").dataset.ctx=ctx;$("#ppTease").classList.add("on");
+  setTimeout(hideTease,11000);
+}
+function hideTease(){$("#ppTease").classList.remove("on");try{sessionStorage.setItem("pp-tease","1")}catch(e){}}
+
+function init(){
+  if(!$("#pp"))return;
+  $("#ppFab").onclick=()=>open();
+  $("#ppX").onclick=close;
+  $("#ppTeaseX").onclick=e=>{e.stopPropagation();hideTease()};
+  $("#ppTease").onclick=()=>open($("#ppTease").dataset.ctx||"");
+  const vb=$("#ppVoz");const sv=()=>{vb.setAttribute("aria-pressed",voz);vb.title=voz?"Silenciar a Papancho":"Que Papancho hable"};sv();
+  if(!("speechSynthesis" in window))vb.hidden=true;
+  vb.onclick=()=>{voz=!voz;try{localStorage.setItem("pp-voz",voz?"1":"0")}catch(e){}sv();if(!voz)hush();else speak("¡Aquí estoy, pues!")};
+  $("#ppForm").onsubmit=e=>{e.preventDefault();const i=$("#ppIn");const v=i.value;i.value="";busy.then(()=>user(v))};
+  $("#ppQr").addEventListener("click",e=>{const b=e.target.closest("[data-ppq]");if(b)busy.then(()=>chip(b.dataset.ppq))});
+  $("#ppMsgs").addEventListener("click",e=>{const b=e.target.closest("[data-pa]");if(b)act(b)});
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-pp]");if(b){e.preventDefault();open(b.dataset.pp)}});
+  new MutationObserver(()=>{if(!$("#pp").classList.contains("on")){hush();$("#ppFab").hidden=false}}).observe($("#pp"),{attributes:true,attributeFilter:["class"]});
+  if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{vozObj=null};
+  setTimeout(tease,2600);
+}
+return{init,open,parse,_st:()=>st,_cards:()=>cards,_build:(s)=>{st=s;return B_[s.ctx]({...s,eff:s.n||s.kids||1})}};
+})();
+
 renderNav();renderBanners();renderTrust();renderRows();renderCats();renderBiz();
 $("#upd").textContent=ACTUALIZADO;status();setInterval(status,60000);
-refresh();spy();setH();
+refresh();spy();setH();PP.init();
 </script>
 </body>
 </html>
